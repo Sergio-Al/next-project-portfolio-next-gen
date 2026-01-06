@@ -1,0 +1,237 @@
+# Portfolio Conversion Plan
+
+## Overview
+Convert the static `reference.html` portfolio page into a modular Next.js component architecture with interactive features, animations, and multiple pages.
+
+## Current Project State
+- **Framework**: Next.js 16.1.1 with React 19.2.3
+- **Styling**: Tailwind CSS v4
+- **Fonts**: Geist Sans & Geist Mono (via next/font)
+- **TypeScript**: v5
+- **Package Manager**: bun
+
+## Installed Dependencies
+
+```bash
+bun add lucide-react three @react-three/fiber @react-three/drei framer-motion @xyflow/react
+```
+
+| Package | Purpose |
+|---------|---------|
+| `lucide-react` | Icon library (replaces Iconify CDN) |
+| `three` | Three.js core library |
+| `@react-three/fiber` | React renderer for Three.js |
+| `@react-three/drei` | Useful helpers for R3F |
+| `framer-motion` | Page transitions & scroll animations |
+| `@xyflow/react` | Interactive node-based tech graph |
+
+## Current Component Structure
+
+```
+src/
+├── app/
+│   ├── page.tsx              # Main portfolio page with BentoGrid + About
+│   ├── layout.tsx            # Root layout with metadata
+│   ├── globals.css           # Custom styles (grid, gradients, animations)
+│   ├── reference.html        # Original design reference (can be deleted)
+│   ├── work/
+│   │   ├── page.tsx          # Work listing page
+│   │   ├── WorkPageClient.tsx
+│   │   └── [slug]/
+│   │       ├── page.tsx      # Individual project case study
+│   │       └── ProjectPageClient.tsx
+│   └── stack/
+│       ├── page.tsx          # Technology stack page
+│       └── StackPageClient.tsx
+├── components/
+│   ├── Navigation.tsx        # Fixed header nav
+│   ├── BentoGrid.tsx         # Grid layout wrapper
+│   ├── ThreeScene.tsx        # 3D interactive canvas (client component)
+│   ├── Footer.tsx            # Footer section
+│   ├── CursorGlow.tsx        # Global cursor follower effect
+│   ├── CardSpotlight.tsx     # Hover spotlight effect wrapper
+│   ├── PageTransition.tsx    # Framer Motion page wrapper
+│   ├── ScrollReveal.tsx      # Scroll-triggered animations
+│   ├── TechGraph.tsx         # React Flow technology dependency graph
+│   ├── AboutSection.tsx      # About section with bio & experience
+│   └── cards/
+│       ├── HeroCard.tsx      # Main intro card
+│       ├── ProjectCard.tsx   # Featured project cards
+│       ├── TechStackCard.tsx # Tech stack icons
+│       ├── SocialCard.tsx    # Social media link
+│       ├── StatsCard.tsx     # Experience stats
+│       └── ThemeToggle.tsx   # Dark mode toggle (visual)
+└── data/
+    ├── projects.ts           # Project data with case study details
+    └── stack.ts              # Technology categories & proficiency levels
+```
+
+## Pages Overview
+
+### Home Page (`/`)
+- Bento grid layout with interactive cards
+- 3D torus knot scene with OrbitControls
+- Cursor glow effect following mouse
+- Card spotlight effects on hover
+- About section with bio, highlights, and experience timeline
+
+### Work Page (`/work`)
+- Project listing with staggered animations
+- Filter/search capability ready
+- Links to individual case studies
+
+### Project Case Study (`/work/[slug]`)
+- Hero section with project details
+- Challenge, Solution, Results sections
+- Tech stack used
+- Key features grid
+- Navigation between projects
+
+### Stack Page (`/stack`)
+- Technology categories grid
+- Expert technologies highlight
+- Interactive React Flow dependency graph
+- Category icons and proficiency badges
+
+## Data Structures
+
+### Projects (`src/data/projects.ts`)
+```typescript
+interface Project {
+  slug: string;
+  title: string;
+  description: string;
+  longDescription: string;
+  image: string;
+  tags: string[];
+  year: string;
+  role: string;
+  duration: string;
+  challenge: string;
+  solution: string;
+  results: string[];
+  features: { title: string; description: string }[];
+  techStack: string[];
+  liveUrl?: string;
+  githubUrl?: string;
+}
+```
+
+### Tech Stack (`src/data/stack.ts`)
+```typescript
+interface Technology {
+  name: string;
+  proficiency: "expert" | "advanced" | "intermediate";
+  years: number;
+}
+
+interface TechCategory {
+  id: string;
+  name: string;
+  description: string;
+  technologies: Technology[];
+}
+```
+
+**Categories:**
+- Frontend (React, Next.js, TypeScript, etc.)
+- Backend (Node.js, Python, PostgreSQL, etc.)
+- DevOps & Cloud (AWS, Docker, Kubernetes, etc.)
+- Tools & Workflow (Git, VS Code, Figma, etc.)
+- Security & Compliance (OWASP, NIST, ISO 27001/27002/27003)
+- Integrations & Architecture (EDI, SAP, Kafka, Event-Driven)
+
+## Component Features
+
+### Interactive Effects
+- **CursorGlow**: Purple/blue gradient following cursor
+- **CardSpotlight**: Radial gradient spotlight on card hover
+- **ThreeScene**: Auto-rotating wireframe torus knot with OrbitControls
+
+### Animations (Framer Motion)
+- **PageTransition**: Fade + slide on page enter/exit
+- **ScrollReveal**: Elements animate in when scrolled into view
+- **StaggerReveal**: Children animate in sequence
+
+### TechGraph (React Flow)
+- Interactive node-based visualization
+- Color-coded by category
+- Draggable nodes with zoom/pan
+- Legend for category identification
+
+## Component Checklist
+
+### Base Components
+- [x] Install dependencies
+- [x] Update `globals.css` with custom styles
+- [x] Create `Navigation.tsx`
+- [x] Create `Footer.tsx`
+- [x] Create `BentoGrid.tsx`
+- [x] Create `cards/HeroCard.tsx`
+- [x] Create `cards/TechStackCard.tsx`
+- [x] Create `cards/ProjectCard.tsx`
+- [x] Create `cards/SocialCard.tsx`
+- [x] Create `cards/StatsCard.tsx`
+- [x] Create `cards/ThemeToggle.tsx`
+- [x] Create `ThreeScene.tsx` (client component)
+- [x] Assemble in `page.tsx`
+- [x] Update metadata in `layout.tsx`
+
+### Interactive Features
+- [x] Create `CursorGlow.tsx` - cursor follower effect
+- [x] Create `CardSpotlight.tsx` - hover spotlight wrapper
+- [x] Wrap cards with CardSpotlight
+
+### Animations
+- [x] Create `PageTransition.tsx` - page transitions
+- [x] Create `ScrollReveal.tsx` - scroll animations
+- [x] Add animations to Work page
+- [x] Add animations to Project case study page
+
+### Additional Pages
+- [x] Create `/work` page with project listing
+- [x] Create `/work/[slug]` dynamic route for case studies
+- [x] Create `src/data/projects.ts` with sample data
+- [x] Create `/stack` page with tech categories
+- [x] Create `src/data/stack.ts` with tech data
+- [x] Create `TechGraph.tsx` with React Flow
+- [x] Create `AboutSection.tsx` with bio & experience
+- [x] Add About section to home page
+
+### Remaining / Optional
+- [ ] Create Contact section with form
+- [ ] Add actual project images
+- [ ] Replace placeholder avatar
+- [ ] Add resume PDF file
+- [ ] Implement dark/light theme toggle functionality
+- [ ] Add mobile navigation menu (hamburger)
+- [ ] Delete `reference.html` after final review
+
+## Design Decisions
+
+| Decision | Choice | Rationale |
+|----------|--------|-----------|
+| Font | Keep Geist | Next.js optimized, modern look |
+| Dark mode | Dark-only initially | Matches reference design |
+| 3D Scene | Torus knot wireframe | Lightweight, visually interesting |
+| Icons | lucide-react | Tree-shakeable, consistent style |
+| Animations | framer-motion | Declarative, performant |
+| Tech Graph | @xyflow/react | Interactive, professional look |
+| SSR Strategy | Dynamic imports for client libs | Avoids hydration issues |
+
+## Technical Notes
+
+### SSR Considerations
+- `ThreeScene`, `CursorGlow`, `CardSpotlight`, `TechGraph` are client components
+- React Flow imported with `dynamic(() => import(...), { ssr: false })`
+- Use `"use client"` directive for components using hooks or browser APIs
+
+### Styling Approach
+- Tailwind CSS v4 for utility classes
+- Custom CSS in globals.css for complex effects
+- Consistent border/bg opacity values: `border-white/10`, `bg-neutral-900/40`
+- Hover states: `hover:border-white/20`, gradient overlays
+
+## Reference File
+- Source: `src/app/reference.html`
+- Status: Can be deleted after final review
