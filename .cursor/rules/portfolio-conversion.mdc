@@ -199,7 +199,7 @@ interface TechCategory {
 - [x] Add About section to home page
 
 ### Remaining / Optional
-- [ ] Create Contact section with form
+- [x] Create Contact section with form
 - [ ] Add actual project images
 - [ ] Replace placeholder avatar
 - [ ] Add resume PDF file

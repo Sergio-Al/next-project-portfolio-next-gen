@@ -42,11 +42,11 @@ function LoadingFallback() {
     <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
       <div className="relative w-32 h-32 animate-float">
         {/* Artistic representation of a 3D object placeholder */}
-        <div className="absolute inset-0 border border-white/20 rotate-45 transform"></div>
-        <div className="absolute inset-2 border border-white/10 rotate-[60deg] transform"></div>
-        <div className="absolute inset-4 border border-white/5 rotate-[15deg] transform backdrop-blur-sm"></div>
+        <div className="absolute inset-0 border border-[var(--card-border-hover)] rotate-45 transform"></div>
+        <div className="absolute inset-2 border border-[var(--card-border)] rotate-[60deg] transform"></div>
+        <div className="absolute inset-4 border border-[var(--card-border)] rotate-[15deg] transform backdrop-blur-sm opacity-50"></div>
         <Box
-          className="text-neutral-600 absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
+          className="text-[var(--text-muted)] absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
           size={32}
           strokeWidth={1.5}
         />
@@ -57,7 +57,7 @@ function LoadingFallback() {
 
 export default function ThreeScene() {
   return (
-    <div className="group relative col-span-1 md:col-span-1 lg:col-span-2 row-span-2 bg-black border border-white/10 rounded-3xl overflow-hidden hover:border-white/20 transition-colors duration-500">
+    <div className="group relative col-span-1 md:col-span-1 lg:col-span-2 row-span-2 bg-[var(--background)] border border-[var(--card-border)] rounded-3xl overflow-hidden hover:border-[var(--card-border-hover)] transition-colors duration-300">
       <div className="absolute inset-0 w-full h-full cursor-move">
         <Suspense fallback={<LoadingFallback />}>
           <Canvas camera={{ position: [0, 0, 5], fov: 45 }}>
@@ -67,17 +67,17 @@ export default function ThreeScene() {
 
         {/* UI Overlay for the 3D space */}
         <div className="absolute bottom-6 left-6 pointer-events-none">
-          <div className="text-xs font-medium text-white tracking-tight">
+          <div className="text-xs font-medium text-[var(--text-primary)] tracking-tight transition-colors duration-300">
             Interactive Scene
           </div>
-          <div className="text-[10px] text-neutral-500 font-mono mt-1">
+          <div className="text-[10px] text-[var(--text-muted)] font-mono mt-1 transition-colors duration-300">
             THREE.JS / WEBGL
           </div>
         </div>
 
         <div className="absolute top-6 right-6">
           <Maximize2
-            className="text-neutral-500 hover:text-white transition-colors cursor-pointer"
+            className="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
             size={16}
             strokeWidth={1.5}
           />

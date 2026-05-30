@@ -25,7 +25,7 @@ export default function WorkPageClient() {
           <h1 className="text-5xl md:text-6xl lg:text-7xl font-semibold text-gradient mb-6 tracking-tight">
             Selected Work
           </h1>
-          <p className="text-neutral-400 text-lg max-w-2xl leading-relaxed">
+          <p className="text-[var(--text-secondary)] text-lg max-w-2xl leading-relaxed">
             A collection of projects I&apos;ve built, from client work to personal
             experiments. Each project represents a unique challenge and learning
             experience.
@@ -35,7 +35,7 @@ export default function WorkPageClient() {
         {/* Featured Projects */}
         <section className="mb-24">
           <ScrollReveal>
-            <h2 className="text-sm font-medium text-neutral-500 uppercase tracking-wider mb-8">
+            <h2 className="text-sm font-medium text-[var(--text-muted)] uppercase tracking-wider mb-8">
               Featured Projects
             </h2>
           </ScrollReveal>
@@ -45,12 +45,12 @@ export default function WorkPageClient() {
               <StaggerItem key={project.slug}>
                 <Link href={`/work/${project.slug}`}>
                   <CardSpotlight className="group h-full">
-                    <div className="h-full bg-neutral-900/40 border border-white/10 rounded-3xl overflow-hidden hover:border-white/20 transition-all duration-500">
+                    <div className="h-full bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl overflow-hidden hover:opacity-90 transition-all duration-500">
                       {/* Image placeholder */}
-                      <div className="h-56 bg-neutral-800/50 relative overflow-hidden">
+                      <div className="h-56 bg-[var(--card-bg)] relative overflow-hidden">
                         <div className="absolute inset-0 bg-gradient-to-br from-purple-500/10 to-blue-500/10" />
                         <div className="absolute inset-0 flex items-center justify-center">
-                          <span className="text-neutral-600 text-sm">
+                          <span className="text-[var(--text-muted)] text-sm">
                             {project.title} Preview
                           </span>
                         </div>
@@ -66,20 +66,20 @@ export default function WorkPageClient() {
                       {/* Content */}
                       <div className="p-6">
                         <div className="flex items-center gap-3 mb-3">
-                          <span className="text-xs text-neutral-500">
+                          <span className="text-xs text-[var(--text-muted)]">
                             {project.year}
                           </span>
-                          <span className="text-neutral-700">•</span>
-                          <span className="text-xs text-neutral-500">
+                          <span className="text-[var(--text-muted)]">•</span>
+                          <span className="text-xs text-[var(--text-muted)]">
                             {project.role}
                           </span>
                         </div>
 
-                        <h3 className="text-2xl font-semibold text-white mb-3 group-hover:text-gradient transition-all">
+                        <h3 className="text-2xl font-semibold text-[var(--text-primary)] mb-3 group-hover:text-gradient transition-all">
                           {project.title}
                         </h3>
 
-                        <p className="text-neutral-400 text-sm mb-5 line-clamp-2">
+                        <p className="text-[var(--text-secondary)] text-sm mb-5 line-clamp-2">
                           {project.description}
                         </p>
 
@@ -87,7 +87,7 @@ export default function WorkPageClient() {
                           {project.tags.map((tag) => (
                             <span
                               key={tag}
-                              className="text-xs px-3 py-1 bg-white/5 border border-white/10 rounded-full text-neutral-400"
+                              className="text-xs px-3 py-1 bg-[var(--background)] border border-[var(--card-border)] rounded-full text-[var(--text-muted)]"
                             >
                               {tag}
                             </span>
@@ -96,13 +96,13 @@ export default function WorkPageClient() {
 
                         <div className="flex items-center gap-4">
                           {project.liveUrl && (
-                            <span className="flex items-center gap-1.5 text-xs text-neutral-500">
+                            <span className="flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
                               <ExternalLink className="w-3.5 h-3.5" />
                               Live
                             </span>
                           )}
                           {project.githubUrl && (
-                            <span className="flex items-center gap-1.5 text-xs text-neutral-500">
+                            <span className="flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
                               <Github className="w-3.5 h-3.5" />
                               Source
                             </span>
@@ -120,7 +120,7 @@ export default function WorkPageClient() {
         {/* Other Projects */}
         <section>
           <ScrollReveal>
-            <h2 className="text-sm font-medium text-neutral-500 uppercase tracking-wider mb-8">
+            <h2 className="text-sm font-medium text-[var(--text-muted)] uppercase tracking-wider mb-8">
               More Projects
             </h2>
           </ScrollReveal>
@@ -131,22 +131,22 @@ export default function WorkPageClient() {
                 <Link href={`/work/${project.slug}`}>
                   <CardSpotlight className="group h-full">
                     <motion.div
-                      className="h-full bg-neutral-900/40 border border-white/10 rounded-2xl p-6 hover:border-white/20 transition-all duration-500"
+                      className="h-full bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl p-6 hover:opacity-90 transition-all duration-500"
                       whileHover={{ y: -4 }}
                       transition={{ duration: 0.2 }}
                     >
                       <div className="flex items-center justify-between mb-4">
-                        <span className="text-xs text-neutral-500">
+                        <span className="text-xs text-[var(--text-muted)]">
                           {project.year}
                         </span>
-                        <ArrowRight className="w-4 h-4 text-neutral-600 group-hover:text-white group-hover:translate-x-1 transition-all" />
+                        <ArrowRight className="w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--text-primary)] group-hover:translate-x-1 transition-all" />
                       </div>
 
-                      <h3 className="text-lg font-medium text-white mb-2 group-hover:text-gradient transition-all">
+                      <h3 className="text-lg font-medium text-[var(--text-primary)] mb-2 group-hover:text-gradient transition-all">
                         {project.title}
                       </h3>
 
-                      <p className="text-neutral-500 text-sm mb-4 line-clamp-2">
+                      <p className="text-[var(--text-muted)] text-sm mb-4 line-clamp-2">
                         {project.description}
                       </p>
 
@@ -154,7 +154,7 @@ export default function WorkPageClient() {
                         {project.tags.slice(0, 3).map((tag, i) => (
                           <span
                             key={tag}
-                            className="text-xs text-neutral-500"
+                            className="text-xs text-[var(--text-muted)]"
                           >
                             {tag}
                             {i < Math.min(project.tags.length, 3) - 1 && " •"}
@@ -172,16 +172,16 @@ export default function WorkPageClient() {
         {/* CTA Section */}
         <ScrollReveal delay={0.2}>
           <section className="mt-24 text-center">
-            <div className="bg-neutral-900/40 border border-white/10 rounded-3xl p-12">
-              <h2 className="text-3xl md:text-4xl font-semibold text-white mb-4">
+            <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl p-12">
+              <h2 className="text-3xl md:text-4xl font-semibold text-[var(--text-primary)] mb-4">
                 Have a project in mind?
               </h2>
-              <p className="text-neutral-400 mb-8 max-w-md mx-auto">
+              <p className="text-[var(--text-secondary)] mb-8 max-w-md mx-auto">
                 I&apos;m always open to discussing new projects and creative ideas.
               </p>
               <Link
                 href="/#contact"
-                className="inline-flex items-center gap-2 bg-white text-black px-6 py-3 rounded-full text-sm font-medium hover:bg-neutral-200 transition-colors"
+                className="inline-flex items-center gap-2 bg-[var(--text-primary)] text-[var(--background)] px-6 py-3 rounded-full text-sm font-medium hover:opacity-80 transition-all"
               >
                 Get in Touch
                 <ArrowRight className="w-4 h-4" />

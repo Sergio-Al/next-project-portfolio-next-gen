@@ -11,18 +11,18 @@ export default function TechStackCard() {
   ];
 
   return (
-    <CardSpotlight className="group col-span-1 bg-neutral-900/40 border border-white/10 rounded-3xl p-6 flex flex-col justify-center hover:border-white/20 transition-colors duration-500">
-      <div className="absolute inset-0 bg-gradient-to-t from-neutral-950/80 to-transparent"></div>
-      <h3 className="text-sm font-medium text-white mb-4 relative z-10">
+    <CardSpotlight className="group col-span-1 theme-card border rounded-3xl p-6 flex flex-col justify-center transition-colors duration-300">
+      <div className="absolute inset-0 bg-gradient-to-t from-[var(--background)] to-transparent"></div>
+      <h3 className="text-sm font-medium text-[var(--text-primary)] mb-4 relative z-10 transition-colors duration-300">
         Stack
       </h3>
       <div className="flex flex-wrap gap-3 relative z-10">
         {icons.map(({ Icon, label }) => (
           <div
             key={label}
-            className="p-2 bg-neutral-800/50 rounded-md border border-white/5 hover:bg-neutral-800 transition-colors"
+            className="p-2 bg-[var(--card-bg)] rounded-md border border-[var(--card-border)] hover:border-[var(--card-border-hover)] transition-colors duration-300"
           >
-            <Icon className="w-5 h-5 text-white" strokeWidth={1.5} />
+            <Icon className="w-5 h-5 text-[var(--text-primary)]" strokeWidth={1.5} />
           </div>
         ))}
       </div>

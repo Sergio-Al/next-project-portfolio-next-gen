@@ -10,6 +10,7 @@ import SocialCard from "@/components/cards/SocialCard";
 import StatsCard from "@/components/cards/StatsCard";
 import ThemeToggle from "@/components/cards/ThemeToggle";
 import AboutSection from "@/components/AboutSection";
+import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 import PageTransition from "@/components/PageTransition";
 
@@ -106,6 +107,9 @@ export default function HomePageClient() {
 
         {/* About Section */}
         <AboutSection />
+
+        {/* Contact Section */}
+        <ContactSection />
 
         <Footer />
       </main>

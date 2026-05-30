@@ -25,8 +25,8 @@ import CardSpotlight from "@/components/CardSpotlight";
 const TechGraph = dynamic(() => import("@/components/TechGraph"), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-[600px] bg-neutral-950/50 border border-white/10 rounded-2xl flex items-center justify-center">
-      <div className="text-neutral-500 text-sm">Loading graph...</div>
+    <div className="w-full h-[600px] bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl flex items-center justify-center">
+      <div className="text-[var(--text-muted)] text-sm">Loading graph...</div>
     </div>
   ),
 });
@@ -62,7 +62,7 @@ export default function StackPageClient() {
           <h1 className="text-5xl md:text-6xl lg:text-7xl font-semibold text-gradient mb-6 tracking-tight">
             Tech Stack
           </h1>
-          <p className="text-neutral-400 text-lg max-w-2xl leading-relaxed">
+          <p className="text-[var(--text-secondary)] text-lg max-w-2xl leading-relaxed">
             The technologies, tools, and frameworks I use to bring ideas to
             life. Always learning, always evolving.
           </p>
@@ -75,7 +75,7 @@ export default function StackPageClient() {
               <div className="p-2 bg-purple-500/10 rounded-lg">
                 <Sparkles className="w-5 h-5 text-purple-400" />
               </div>
-              <h2 className="text-sm font-medium text-neutral-500 uppercase tracking-wider">
+              <h2 className="text-sm font-medium text-[var(--text-muted)] uppercase tracking-wider">
                 Core Expertise
               </h2>
             </div>
@@ -85,12 +85,12 @@ export default function StackPageClient() {
             {expertTech.map((tech) => (
               <StaggerItem key={tech.name}>
                 <motion.div
-                  className="px-4 py-2 bg-white/5 border border-white/10 rounded-full text-white text-sm font-medium hover:bg-white/10 hover:border-white/20 transition-all cursor-default"
+                  className="px-4 py-2 bg-[var(--card-bg)] border border-[var(--card-border)] rounded-full text-[var(--text-primary)] text-sm font-medium hover:opacity-80 transition-all cursor-default"
                   whileHover={{ scale: 1.05 }}
                   transition={{ duration: 0.2 }}
                 >
                   {tech.name}
-                  <span className="ml-2 text-neutral-500">
+                  <span className="ml-2 text-[var(--text-muted)]">
                     {tech.yearsUsed}y
                   </span>
                 </motion.div>
@@ -107,10 +107,10 @@ export default function StackPageClient() {
                 <GitBranch className="w-5 h-5 text-cyan-400" />
               </div>
               <div>
-                <h2 className="text-2xl font-semibold text-white">
+                <h2 className="text-2xl font-semibold text-[var(--text-primary)]">
                   Technology Graph
                 </h2>
-                <p className="text-sm text-neutral-500">
+                <p className="text-sm text-[var(--text-muted)]">
                   How my tools connect and work together
                 </p>
               </div>
@@ -119,7 +119,7 @@ export default function StackPageClient() {
 
           <ScrollReveal delay={0.1}>
             <TechGraph />
-            <p className="text-xs text-neutral-600 mt-3 text-center">
+            <p className="text-xs text-[var(--text-muted)] mt-3 text-center">
               Drag to pan • Scroll to zoom • Click nodes to explore
             </p>
           </ScrollReveal>
@@ -130,14 +130,14 @@ export default function StackPageClient() {
           <section key={category.slug} className="mb-16">
             <ScrollReveal delay={categoryIndex * 0.1}>
               <div className="flex items-center gap-3 mb-4">
-                <div className="p-2 bg-white/5 border border-white/10 rounded-lg text-white">
+                <div className="p-2 bg-[var(--card-bg)] border border-[var(--card-border)] rounded-lg text-[var(--text-primary)]">
                   {categoryIcons[category.slug]}
                 </div>
                 <div>
-                  <h2 className="text-2xl font-semibold text-white">
+                  <h2 className="text-2xl font-semibold text-[var(--text-primary)]">
                     {category.name}
                   </h2>
-                  <p className="text-sm text-neutral-500">
+                  <p className="text-sm text-[var(--text-muted)]">
                     {category.description}
                   </p>
                 </div>
@@ -149,12 +149,12 @@ export default function StackPageClient() {
                 <StaggerItem key={tech.name}>
                   <CardSpotlight className="h-full">
                     <motion.div
-                      className="h-full bg-neutral-900/40 border border-white/10 rounded-2xl p-5 hover:border-white/20 transition-all duration-300"
+                      className="h-full bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl p-5 hover:opacity-90 transition-all duration-300"
                       whileHover={{ y: -4 }}
                       transition={{ duration: 0.2 }}
                     >
                       <div className="flex items-start justify-between mb-3">
-                        <h3 className="text-lg font-medium text-white">
+                        <h3 className="text-lg font-medium text-[var(--text-primary)]">
                           {tech.name}
                         </h3>
                         <span
@@ -166,11 +166,11 @@ export default function StackPageClient() {
                         </span>
                       </div>
 
-                      <p className="text-sm text-neutral-500 mb-4 leading-relaxed">
+                      <p className="text-sm text-[var(--text-muted)] mb-4 leading-relaxed">
                         {tech.description}
                       </p>
 
-                      <div className="flex items-center gap-2 text-xs text-neutral-600">
+                      <div className="flex items-center gap-2 text-xs text-[var(--text-muted)]">
                         <TrendingUp className="w-3.5 h-3.5" />
                         <span>{tech.yearsUsed} years experience</span>
                       </div>
@@ -185,17 +185,17 @@ export default function StackPageClient() {
         {/* Learning Section */}
         <ScrollReveal delay={0.2}>
           <section className="mt-24">
-            <div className="bg-neutral-900/40 border border-white/10 rounded-3xl p-8 md:p-12">
+            <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl p-8 md:p-12">
               <div className="flex items-center gap-3 mb-6">
                 <div className="p-2 bg-orange-500/10 rounded-lg">
                   <TrendingUp className="w-5 h-5 text-orange-400" />
                 </div>
-                <h2 className="text-2xl font-semibold text-white">
+                <h2 className="text-2xl font-semibold text-[var(--text-primary)]">
                   Currently Exploring
                 </h2>
               </div>
 
-              <p className="text-neutral-400 mb-8 max-w-2xl">
+              <p className="text-[var(--text-secondary)] mb-8 max-w-2xl">
                 Technology never stops evolving, and neither do I. Here&apos;s
                 what I&apos;m currently diving deep into:
               </p>
@@ -217,14 +217,14 @@ export default function StackPageClient() {
                 ].map((item, i) => (
                   <motion.div
                     key={item.name}
-                    className="p-4 bg-white/5 border border-white/10 rounded-xl"
+                    className="p-4 bg-[var(--background)] border border-[var(--card-border)] rounded-xl"
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ delay: i * 0.1, duration: 0.5 }}
                     viewport={{ once: true }}
                   >
-                    <h3 className="text-white font-medium mb-1">{item.name}</h3>
-                    <p className="text-sm text-neutral-500">{item.reason}</p>
+                    <h3 className="text-[var(--text-primary)] font-medium mb-1">{item.name}</h3>
+                    <p className="text-sm text-[var(--text-muted)]">{item.reason}</p>
                   </motion.div>
                 ))}
               </div>
@@ -235,11 +235,11 @@ export default function StackPageClient() {
         {/* Philosophy Section */}
         <ScrollReveal delay={0.3}>
           <section className="mt-16 text-center">
-            <blockquote className="text-2xl md:text-3xl font-medium text-white/80 italic max-w-3xl mx-auto">
+            <blockquote className="text-2xl md:text-3xl font-medium text-[var(--text-secondary)] italic max-w-3xl mx-auto">
               &ldquo;The best tool is the one that solves the problem
               effectively, not the one that&apos;s trendy.&rdquo;
             </blockquote>
-            <p className="text-neutral-500 mt-4">— My development philosophy</p>
+            <p className="text-[var(--text-muted)] mt-4">— My development philosophy</p>
           </section>
         </ScrollReveal>
       </main>

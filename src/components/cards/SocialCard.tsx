@@ -19,18 +19,18 @@ export default function SocialCard({
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className="relative h-full w-full bg-neutral-900/40 border border-white/10 rounded-3xl p-6 flex flex-col justify-between hover:border-white/20 transition-colors duration-500"
+        className="relative h-full w-full theme-card border rounded-3xl p-6 flex flex-col justify-between transition-colors duration-300"
       >
       <div className="flex justify-between items-start">
-        <Twitter className="w-6 h-6 text-white" strokeWidth={1.5} />
+        <Twitter className="w-6 h-6 text-[var(--text-primary)]" strokeWidth={1.5} />
         <ArrowUpRight
-          className="w-5 h-5 text-neutral-600 group-hover:text-white transition-colors rotate-45 group-hover:rotate-0 transform duration-300"
+          className="w-5 h-5 text-[var(--text-muted)] group-hover:text-[var(--text-primary)] transition-colors rotate-45 group-hover:rotate-0 transform duration-300"
           strokeWidth={1.5}
         />
       </div>
       <div>
-        <div className="text-sm font-medium text-white">Follow Updates</div>
-        <div className="text-xs text-neutral-500">{username}</div>
+        <div className="text-sm font-medium text-[var(--text-primary)] transition-colors duration-300">Follow Updates</div>
+        <div className="text-xs text-[var(--text-muted)] transition-colors duration-300">{username}</div>
       </div>
       </Link>
     </CardSpotlight>

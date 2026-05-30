@@ -1,15 +1,17 @@
 "use client";
 
-import { useEffect, useRef, ReactNode } from "react";
+import { useEffect, useRef, ReactNode, MouseEvent as ReactMouseEvent } from "react";
 
 interface CardSpotlightProps {
   children: ReactNode;
   className?: string;
+  onClick?: () => void;
 }
 
 export default function CardSpotlight({
   children,
   className = "",
+  onClick,
 }: CardSpotlightProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const spotlightRef = useRef<HTMLDivElement>(null);
@@ -47,8 +49,21 @@ export default function CardSpotlight({
     };
   }, []);
 
+  const handleClick = (e: ReactMouseEvent<HTMLDivElement>) => {
+    if (onClick) {
+      e.stopPropagation();
+      onClick();
+    }
+  };
+
   return (
-    <div ref={cardRef} className={`relative overflow-hidden ${className}`}>
+    <div
+      ref={cardRef}
+      className={`relative overflow-hidden ${className}`}
+      onClick={handleClick}
+      role={onClick ? "button" : undefined}
+      tabIndex={onClick ? 0 : undefined}
+    >
       {/* Spotlight overlay */}
       <div
         ref={spotlightRef}

@@ -38,18 +38,18 @@ function TechNode({ data }: NodeProps) {
       <Handle
         type="target"
         position={Position.Top}
-        className="!bg-white/50 !border-white/30 !w-2 !h-2"
+        className="!bg-[var(--text-muted)]/50 !border-[var(--text-muted)]/30 !w-2 !h-2"
       />
       <div className="text-center">
-        <div className="text-white font-medium text-sm">{data.label}</div>
+        <div className="text-[var(--text-primary)] font-medium text-sm">{data.label}</div>
         {data.subtitle && (
-          <div className="text-neutral-400 text-xs mt-0.5">{data.subtitle}</div>
+          <div className="text-[var(--text-muted)] text-xs mt-0.5">{data.subtitle}</div>
         )}
       </div>
       <Handle
         type="source"
         position={Position.Bottom}
-        className="!bg-white/50 !border-white/30 !w-2 !h-2"
+        className="!bg-[var(--text-muted)]/50 !border-[var(--text-muted)]/30 !w-2 !h-2"
       />
     </div>
   );
@@ -279,7 +279,7 @@ export default function TechGraph() {
   );
 
   return (
-    <div className="w-full h-[600px] bg-neutral-950/50 border border-white/10 rounded-2xl overflow-hidden">
+    <div className="w-full h-[600px] bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl overflow-hidden">
       <ReactFlow
         nodes={nodes}
         edges={edges}
@@ -298,17 +298,17 @@ export default function TechGraph() {
           variant={BackgroundVariant.Dots}
           gap={20}
           size={1}
-          color="rgba(255, 255, 255, 0.05)"
+          color="var(--graph-dots)"
         />
         <Controls
-          className="!bg-neutral-900/80 !border-white/10 !rounded-lg [&>button]:!bg-neutral-800 [&>button]:!border-white/10 [&>button]:!text-white [&>button:hover]:!bg-neutral-700"
+          className="!bg-[var(--card-bg)] !border-[var(--card-border)] !rounded-lg [&>button]:!bg-[var(--background)] [&>button]:!border-[var(--card-border)] [&>button]:!text-[var(--text-primary)] [&>button:hover]:!opacity-80"
           showInteractive={false}
         />
       </ReactFlow>
 
       {/* Legend */}
-      <div className="absolute bottom-4 right-4 bg-neutral-900/80 backdrop-blur-sm border border-white/10 rounded-lg p-3">
-        <div className="text-xs text-neutral-400 mb-2 font-medium">Legend</div>
+      <div className="absolute bottom-4 right-4 bg-[var(--card-bg)] backdrop-blur-sm border border-[var(--card-border)] rounded-lg p-3">
+        <div className="text-xs text-[var(--text-muted)] mb-2 font-medium">Legend</div>
         <div className="flex flex-wrap gap-2 max-w-[280px]">
           {[
             { label: "Frontend", color: "bg-blue-500/30" },
@@ -320,7 +320,7 @@ export default function TechGraph() {
           ].map((item) => (
             <div key={item.label} className="flex items-center gap-1.5">
               <div className={`w-2.5 h-2.5 rounded-full ${item.color}`} />
-              <span className="text-xs text-neutral-500">{item.label}</span>
+              <span className="text-xs text-[var(--text-muted)]">{item.label}</span>
             </div>
           ))}
         </div>
